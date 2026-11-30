@@ -11,10 +11,10 @@ import (
 	"github.com/gorilla/sessions"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo-contrib/session"
-	"github.com/mailslurper/mailslurper/cmd/mailslurper/controllers"
-	"github.com/mailslurper/mailslurper/cmd/mailslurper/www"
-	"github.com/mailslurper/mailslurper/pkg/auth/authscheme"
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/cmd/mailslurper/controllers"
+	"github.com/nexxonn/mailslurper/cmd/mailslurper/www"
+	"github.com/nexxonn/mailslurper/pkg/auth/authscheme"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 )
 
 func setupAdminListener() {

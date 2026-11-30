@@ -5,10 +5,10 @@
 package authfactory
 
 import (
-	"github.com/mailslurper/mailslurper/pkg/auth/auth"
-	"github.com/mailslurper/mailslurper/pkg/auth/authscheme"
-	"github.com/mailslurper/mailslurper/pkg/auth/basicauth"
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/pkg/auth/auth"
+	"github.com/nexxonn/mailslurper/pkg/auth/authscheme"
+	"github.com/nexxonn/mailslurper/pkg/auth/basicauth"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 )
 
 /*

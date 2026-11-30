@@ -30,8 +30,7 @@
 						label: "Manage",
 						cssClass: "btn-default",
 						action: function () {
-							var appURL = window.SettingsService.getAppURL();
-							window.location = appURL + "/savedsearches";
+							window.location = "/savedsearches";
 						}
 					},
 					{

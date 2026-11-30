@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mailslurper/mailslurper/pkg/auth/basicauth"
+	"github.com/nexxonn/mailslurper/pkg/auth/basicauth"
 )
 
 func main() {

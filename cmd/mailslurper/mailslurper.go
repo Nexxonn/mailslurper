@@ -15,8 +15,8 @@ import (
 	"time"
 
 	"github.com/labstack/echo/v4"
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
-	"github.com/mailslurper/mailslurper/pkg/ui"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/pkg/ui"
 	"github.com/patrickmn/go-cache"
 	"github.com/sirupsen/logrus"
 )
@@ -47,7 +47,6 @@ var service *echo.Echo
 
 var logFormat = flag.String("logformat", "simple", "Format for logging. 'simple' or 'json'.")
 var logLevel = flag.String("loglevel", "info", "Level of logs to write. Valid values are 'debug', 'info', or 'error'.")
-var configFile = flag.String("config", "config.json", "Absolute location of the config.json. Default is 'config.json' in the current directory")
 
 func main() {
 	var err error
@@ -57,8 +56,7 @@ func main() {
 	logger.Infof("Starting MailSlurper Server v%s", SERVER_VERSION)
 
 	renderer = ui.NewTemplateRenderer(DEBUG_ASSETS)
-	setupConfig(*configFile)
-	logger.Infof("Using configuration from %s", *configFile)
+	setupConfig()
 
 	if err = config.Validate(); err != nil {
 		logger.WithError(err).Fatalf("Invalid configuration")

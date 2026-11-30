@@ -4,7 +4,7 @@
 
 package authfactory
 
-import "github.com/mailslurper/mailslurper/pkg/auth/auth"
+import "github.com/nexxonn/mailslurper/pkg/auth/auth"
 
 /*
 IAuthFactory, when implmented, returns the correction authorization

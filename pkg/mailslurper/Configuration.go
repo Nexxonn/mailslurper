@@ -12,7 +12,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/mailslurper/mailslurper/pkg/auth/authscheme"
+	"github.com/nexxonn/mailslurper/pkg/auth/authscheme"
 )
 
 /*
@@ -23,10 +23,8 @@ servers and connect to databases.
 type Configuration struct {
 	WWWAddress       string `json:"wwwAddress"`
 	WWWPort          int    `json:"wwwPort"`
-	WWWPublicURL     string `json:"wwwPublicURL"`
 	ServiceAddress   string `json:"serviceAddress"`
 	ServicePort      int    `json:"servicePort"`
-	ServicePublicURL string `json:"servicePublicURL"`
 	SMTPAddress      string `json:"smtpAddress"`
 	SMTPPort         int    `json:"smtpPort"`
 	DBEngine         string `json:"dbEngine"`
@@ -113,31 +111,9 @@ func (config *Configuration) GetFullWWWBindingAddress() string {
 }
 
 /*
-GetPublicServiceURL returns a full protocol, address, and port for the MailSlurper service
+GetCORSWWWAddress returns a full protocol, address and port for the web application
 */
-func (config *Configuration) GetPublicServiceURL() string {
-	if config.ServicePublicURL != "" {
-		return config.ServicePublicURL
-	}
-
-	result := "http"
-
-	if config.CertFile != "" && config.KeyFile != "" {
-		result += "s"
-	}
-
-	result += fmt.Sprintf("://%s:%d", config.ServiceAddress, config.ServicePort)
-	return result
-}
-
-/*
-GetPublicWWWURL returns a full protocol, address and port for the web application
-*/
-func (config *Configuration) GetPublicWWWURL() string {
-	if config.WWWPublicURL != "" {
-		return config.WWWPublicURL
-	}
-
+func (config *Configuration) GetCORSWWWAddress() string {
 	result := "http"
 
 	if config.AdminCertFile != "" && config.AdminKeyFile != "" {

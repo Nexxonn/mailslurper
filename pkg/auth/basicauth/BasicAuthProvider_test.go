@@ -7,8 +7,8 @@ package basicauth_test
 import (
 	"testing"
 
-	"github.com/mailslurper/mailslurper/pkg/auth/auth"
-	"github.com/mailslurper/mailslurper/pkg/auth/basicauth"
+	"github.com/nexxonn/mailslurper/pkg/auth/auth"
+	"github.com/nexxonn/mailslurper/pkg/auth/basicauth"
 )
 
 func TestLogin(t *testing.T) {

@@ -17,7 +17,7 @@ import (
 	"golang.org/x/crypto/pbkdf2"
 
 	"github.com/dgrijalva/jwt-go"
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 	"github.com/pkg/errors"
 )
 

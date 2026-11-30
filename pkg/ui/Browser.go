@@ -10,7 +10,7 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 	"github.com/skratchdot/open-golang/open"
 )
 

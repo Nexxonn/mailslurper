@@ -7,11 +7,11 @@ package main
 import (
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
-	"github.com/mailslurper/mailslurper/cmd/mailslurper/controllers"
-	"github.com/mailslurper/mailslurper/pkg/auth/authfactory"
-	"github.com/mailslurper/mailslurper/pkg/auth/authscheme"
-	"github.com/mailslurper/mailslurper/pkg/auth/jwt"
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/cmd/mailslurper/controllers"
+	"github.com/nexxonn/mailslurper/pkg/auth/authfactory"
+	"github.com/nexxonn/mailslurper/pkg/auth/authscheme"
+	"github.com/nexxonn/mailslurper/pkg/auth/jwt"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 )
 
 func setupServicesListener() {
@@ -41,16 +41,12 @@ func setupServicesListener() {
 		middlewares = append(middlewares, serviceAuthorization)
 	}
 
-	service.Use(middleware.CORS())
+	service.Use(middleware.CORSWithConfig(middleware.CORSConfig{
+		AllowMethods: []string{echo.GET, echo.HEAD, echo.PUT, echo.POST, echo.DELETE, echo.OPTIONS},
+	}))
 
-	service.HEAD("/", serviceController.Head, middlewares...)
-	service.HEAD("/mail", serviceController.Head, middlewares...)
-	service.HEAD("/mail/:id", serviceController.Head, middlewares...)
-	service.HEAD("/mail/:id/message", serviceController.Head, middlewares...)
-	service.HEAD("/mail/:id/messageraw", serviceController.Head, middlewares...)
 	service.GET("/mail/:id", serviceController.GetMail, middlewares...)
 	service.GET("/mail/:id/message", serviceController.GetMailMessage, middlewares...)
-	service.GET("/mail/:id/messageraw", serviceController.GetMailMessageRaw, middlewares...)
 	service.DELETE("/mail", serviceController.DeleteMail, middlewares...)
 	service.GET("/mail", serviceController.GetMailCollection, middlewares...)
 	service.GET("/mailcount", serviceController.GetMailCount, middlewares...)
@@ -66,7 +62,7 @@ func setupServicesListener() {
 	go func() {
 		var err error
 
-		if config.IsServiceSSL() {
+		if config.IsAdminSSL() {
 			err = service.StartTLS(config.GetFullServiceAppAddress(), config.CertFile, config.KeyFile)
 		} else {
 			err = service.Start(config.GetFullServiceAppAddress())

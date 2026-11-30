@@ -10,8 +10,8 @@ import (
 	"github.com/gorilla/sessions"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo-contrib/session"
-	"github.com/mailslurper/mailslurper/pkg/auth/authscheme"
-	"github.com/mailslurper/mailslurper/pkg/contexts"
+	"github.com/nexxonn/mailslurper/pkg/auth/authscheme"
+	"github.com/nexxonn/mailslurper/pkg/contexts"
 )
 
 func adminAuthorization(next echo.HandlerFunc) echo.HandlerFunc {

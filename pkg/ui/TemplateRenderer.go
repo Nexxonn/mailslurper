@@ -11,7 +11,7 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"github.com/mailslurper/mailslurper/cmd/mailslurper/www"
+	"github.com/nexxonn/mailslurper/cmd/mailslurper/www"
 )
 
 var templates map[string]*template.Template

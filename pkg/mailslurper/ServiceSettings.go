@@ -10,6 +10,8 @@ and talk to the MailSlurper service tier.
 */
 type ServiceSettings struct {
 	AuthenticationScheme string `json:"authenticationScheme"`
-	URL                  string `json:"url"`
+	// IsSSL                bool   `json:"isSSL"`
+	ServiceAddress       string `json:"serviceAddress"`
+	ServicePort          int    `json:"servicePort"`
 	Version              string `json:"version"`
 }

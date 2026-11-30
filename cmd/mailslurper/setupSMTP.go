@@ -7,7 +7,7 @@ package main
 import (
 	"context"
 
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 )
 
 func setupSMTP() {

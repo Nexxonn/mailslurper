@@ -10,9 +10,9 @@ import (
 
 	jwt "github.com/dgrijalva/jwt-go"
 	"github.com/labstack/echo/v4"
-	"github.com/mailslurper/mailslurper/pkg/auth/authscheme"
-	jwtservice "github.com/mailslurper/mailslurper/pkg/auth/jwt"
-	"github.com/mailslurper/mailslurper/pkg/contexts"
+	"github.com/nexxonn/mailslurper/pkg/auth/authscheme"
+	jwtservice "github.com/nexxonn/mailslurper/pkg/auth/jwt"
+	"github.com/nexxonn/mailslurper/pkg/contexts"
 )
 
 func serviceAuthorization(next echo.HandlerFunc) echo.HandlerFunc {

@@ -127,8 +127,7 @@
 		window.SettingsService.storeSettings(settings)
 			.then(function () {
 				if (settings.theme != currentTheme) {
-					var appURL = window.SettingsService.getAppURL();
-					window.location = appURL + "/admin";
+					window.location = "/admin";
 					return;
 				}
 
@@ -173,7 +172,11 @@
 	var adminPruneTemplate;
 	var adminSettings;
 
-	var serviceURL = window.SettingsService.getServiceURL();
+	var serviceURL;
+	window.SettingsService.retrieveServiceSettings().then(function(url) {
+		serviceURL = window.SettingsService.getServiceURL(url);
+	});
+
 	var pruneOptions = [];
 	var currentTheme = "";
 

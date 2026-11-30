@@ -47,7 +47,7 @@
 			return false;
 		}
 
-		var serviceURL = window.SettingsService.getServiceURL();
+		var serviceURL = window.SettingsService.getServiceURL(serviceSettings);
 
 		window.AuthService.login(serviceURL, getUserName(), getPassword())
 			.then(function (token) {
@@ -55,8 +55,7 @@
 				$("#frmLogin").submit();
 			})
 			.catch(function (err) {
-				var appURL = window.SettingsService.getAppURL();
-				window.location = appURL + "/login?message=Invalid user name or password";
+				window.location = "/login?message=Invalid user name or password";
 			});
 	}
 

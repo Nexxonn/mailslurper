@@ -8,10 +8,9 @@ package mailslurper
 A Page is the basis for all displayed HTML pages
 */
 type Page struct {
-	PublicWWWURL string
-	Error        bool
-	Message      string
-	Theme        string
-	Title        string
-	User         string
+	Error   bool
+	Message string
+	Theme   string
+	Title   string
+	User    string
 }

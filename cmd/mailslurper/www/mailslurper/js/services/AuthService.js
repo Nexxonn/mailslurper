@@ -74,7 +74,6 @@ window.AuthService = {
 	},
 
 	gotoLogin: function () {
-		var appURL = window.SettingsService.getAppURL();
-		window.location = appURL + "/login";
+		window.location = "/login";
 	}
 };

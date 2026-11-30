@@ -5,7 +5,7 @@
 package main
 
 import (
-	"github.com/mailslurper/mailslurper/pkg/mailslurper"
+	"github.com/nexxonn/mailslurper/pkg/mailslurper"
 )
 
 func setupDatabase() {

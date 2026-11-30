@@ -3,8 +3,6 @@
 // that can be found in the LICENSE file.
 
 $(document).ready(function () {
-	var appURL = window.SettingsService.getAppURL();
-	
 	if (!window.SettingsService.serviceSettingsExistInLocalStore()) {
 		window.SettingsService.getServiceSettings()
 			.then(function (serviceSettings) {
@@ -14,7 +12,7 @@ $(document).ready(function () {
 			.then(function (serviceSettings) {
 				if (serviceSettings.authenticationScheme !== "") {
 					if (!window.AuthService.tokenExistsInStorage()) {
-						window.location = appURL + "/login";
+						window.location = "/login";
 					}
 				}
 			})
@@ -23,12 +21,13 @@ $(document).ready(function () {
 				window.AlertService.logMessage(err, "error");
 			});
 	} else {
-		var serviceURL = window.SettingsService.getServiceURL();
+		var serviceSettings = window.SettingsService.retrieveSettings();
+		var serviceURL = window.SettingsService.getServiceURL(serviceSettings);
 
 		$("#logOutLink").on("click", function () {
 			window.AuthService.logout(serviceURL)
 				.then(function () {
-					window.location = appURL + "/logout";
+					window.location = "/logout";
 				})
 				.catch(function (err) {
 					alert("There was an error logging out: " + err)

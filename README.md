@@ -16,19 +16,12 @@ The following are general instructions for compiling MailSlurper. Your details m
 $ cd ~/code/go/src/github.com
 $ mkdir mailslurper
 $ cd mailslurper
-$ git clone https://github.com/mailslurper/mailslurper.git
+$ git clone https://github.com/nexxonn/mailslurper.git
 $ go get github.com/mjibson/esc
 $ cd mailslurper/cmd/mailslurper
 $ go get
 $ go generate
 $ go build
-```
-
-Quickstart With Docker
-----------------------
-
-```bash
-docker run -it --rm --name mailslurper -p 8080:8080 -p 8085:8085 -p 2500:2500 ghcr.io/mailslurper/mailslurper
 ```
 
 Library and Framework Credits
@@ -51,7 +44,7 @@ This application uses a lot of great open source libraries.
 * [Font Awesome](http://fortawesome.github.io/Font-Awesome/) - Fonts under OFL License, CSS under MIT license
 * [GoUUID](https://github.com/nu7hatch/gouuid) - MIT
 * [go-cache](https://github.com/patrickmn/go-cache) - MIT
-* [go-mssqldb](https://github.com/denisenkom/go-mssqldb) - BSD 3-Clause
+* [go-mssqldb](https://github.com/denisenkom/go-mssqldb)
 * [Go-MySQL-Driver](https://github.com/go-sql-driver/mysql) - Mozilla Public License Version 2.0
 * [go-sqlite3](https://github.com/mattn/go-sqlite3) - MIT
 * [Handlebars](http://handlebarsjs.com) - MIT
